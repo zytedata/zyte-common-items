@@ -26,11 +26,11 @@ def test_request_body_bytes():
 
 def test_request_to_scrapy_basic():
     scrapy = pytest.importorskip("scrapy")
-    req = Request("http://example.com")
+    req = Request("http://example.com/")
     scrapy_req = req.to_scrapy(None)
 
     assert isinstance(scrapy_req, scrapy.Request)
-    assert scrapy_req.url == "http://example.com"
+    assert scrapy_req.url == "http://example.com/"
     assert scrapy_req.method == "GET"
     assert scrapy_req.callback is None
 
@@ -45,7 +45,7 @@ def test_request_to_scrapy_complex():
     headers = [Header(name="Header", value="Value")]
 
     req = Request(
-        "http://example.com",
+        "http://example.com/",
         headers=headers,
         body=body,
         method="POST",
@@ -55,7 +55,7 @@ def test_request_to_scrapy_complex():
     scrapy_req = req.to_scrapy(callback=callback, meta={"foo": "bar"}, priority=5)
 
     assert isinstance(scrapy_req, scrapy.Request)
-    assert scrapy_req.url == "http://example.com"
+    assert scrapy_req.url == "http://example.com/"
     assert scrapy_req.meta == {"foo": "bar"}
     assert scrapy_req.method == "POST"
     assert scrapy_req.callback is callback
