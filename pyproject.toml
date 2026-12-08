@@ -41,6 +41,15 @@ issues = "https://github.com/zytedata/zyte-common-items/issues"
 documentation = "https://zyte-common-items.readthedocs.io/en/stable/"
 changelog = "https://github.com/zytedata/zyte-common-items/blob/main/CHANGELOG.rst"
 
+[dependency-groups]
+docs = [
+    "scrapy",
+    "sphinx-rtd-theme==3.0.1",
+]
+
+[tool.sphinx-scrapy]
+python-version = "3.14"
+
 [tool.hatch.version]
 path = "zyte_common_items/VERSION"
 pattern = "^(?P<version>.+)$"
