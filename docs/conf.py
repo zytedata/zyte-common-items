@@ -18,8 +18,6 @@ project_copyright = "Zyte Group Ltd"
 version, release = get_version_and_release()
 
 extensions = [
-    "sphinx.ext.autodoc",
-    "sphinx.ext.intersphinx",
     "sphinx_scrapy",
 ]
 
