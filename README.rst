@@ -30,5 +30,5 @@ for code reuse.
 
 .. description ends
 
-* Documentation: https://zyte-common-items.readthedocs.io/en/latest/
+* Documentation: https://zyte-common-items.readthedocs.io/en/stable/
 * License: BSD 3-clause
